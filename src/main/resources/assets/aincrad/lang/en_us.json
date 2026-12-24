@@ -1,0 +1,13 @@
+{
+  "itemGroup.aincrad": "Example Mod Tab",
+  "block.aincrad.example_block": "Example Block",
+  "item.aincrad.example_item": "Example Item",
+
+  "aincrad.configuration.title": "Aincrad Configs",
+  "aincrad.configuration.section.aincrad.common.toml": "Aincrad Configs",
+  "aincrad.configuration.section.aincrad.common.toml.title": "Aincrad Configs",
+  "aincrad.configuration.items": "Item List",
+  "aincrad.configuration.logDirtBlock": "Log Dirt Block",
+  "aincrad.configuration.magicNumberIntroduction": "Magic Number Text",
+  "aincrad.configuration.magicNumber": "Magic Number"
+}

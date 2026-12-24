@@ -1,0 +1,246 @@
+{
+  "mod_id": "aincrad",
+  "base_package": "com.anadooon.aincrad",
+  "floors": [
+    {
+      "floor": 1,
+      "id": "floor_1",
+      "name_en": "Emerald Meadows",
+      "name_es": "Praderas Esmeralda",
+      "city_en": "Town of Beginnings",
+      "city_es": "Ciudad de los Inicios",
+      "recommended_level": 1,
+      "palette": {
+        "primary": "#58B368",
+        "secondary": "#8FD694",
+        "stone": "#CBD5E1",
+        "accent": "#38BDF8"
+      },
+      "flora": ["wild_wheat", "azure_blossom", "white_starflower", "berry_bush", "light_oak"],
+      "mobs": ["frenzied_boar", "kobold_scout", "kobold_sentinel"],
+      "boss": {
+        "id": "illfang_kobold_lord",
+        "name_en": "Illfang the Kobold Lord",
+        "name_es": "Illfang el Señor Kobold",
+        "bars": 3
+      },
+      "weapons": ["anneal_blade", "iron_rapier", "kobold_dagger", "elucidator"]
+    },
+    {
+      "floor": 2,
+      "id": "floor_2",
+      "name_en": "Ochre Canyons",
+      "name_es": "Cañones Ocres",
+      "city_en": "Urbus",
+      "city_es": "Urbus",
+      "recommended_level": 10,
+      "palette": {
+        "primary": "#D97706",
+        "secondary": "#F59E0B",
+        "stone": "#B45309",
+        "accent": "#FDE68A"
+      },
+      "flora": ["dry_cactus", "arid_scrub", "canyon_lichen"],
+      "mobs": ["taurus_warrior", "rock_scorpion"],
+      "boss": {
+        "id": "asterios_taurus_king",
+        "name_en": "Asterios the Taurus King",
+        "name_es": "Asterios el Rey Tauro",
+        "bars": 3
+      },
+      "weapons": ["canyon_broadsword", "bronze_estoc", "scorpion_stinger"]
+    },
+    {
+      "floor": 3,
+      "id": "floor_3",
+      "name_en": "Deep Ancient Forest",
+      "name_es": "Bosque Profundo Antiguo",
+      "city_en": "Zumfut",
+      "city_es": "Zumfut",
+      "recommended_level": 20,
+      "palette": {
+        "primary": "#15803D",
+        "secondary": "#22C55E",
+        "stone": "#475569",
+        "accent": "#2DD4BF"
+      },
+      "flora": ["giant_fern", "bioluminescent_mushroom", "hanging_vine", "colossal_timber"],
+      "mobs": ["forest_treant", "shadow_panther"],
+      "boss": {
+        "id": "nerius_evil_treant",
+        "name_en": "Nerius the Evil Treant",
+        "name_es": "Nerius el Treant Malvado",
+        "bars": 3
+      },
+      "weapons": ["elf_blade", "verdant_rapier", "treant_greatsword"]
+    },
+    {
+      "floor": 4,
+      "id": "floor_4",
+      "name_en": "Turquoise Canals",
+      "name_es": "Canales Turquesa",
+      "city_en": "Rovia",
+      "city_es": "Rovia",
+      "recommended_level": 30,
+      "palette": {
+        "primary": "#0EA5E9",
+        "secondary": "#38BDF8",
+        "stone": "#E2E8F0",
+        "accent": "#67E8F9"
+      },
+      "flora": ["canal_reed", "flowering_lilypad", "luminous_kelp", "weeping_willow"],
+      "mobs": ["aquatic_lizardman", "canal_siren"],
+      "boss": {
+        "id": "vyk_leviathan_warden",
+        "name_en": "Vyk the Canal Warden",
+        "name_es": "Vyk el Guardián del Canal",
+        "bars": 3
+      },
+      "weapons": ["wave_sabre", "azure_foil", "tidal_halberd"]
+    },
+    {
+      "floor": 5,
+      "id": "floor_5",
+      "name_en": "Ashen Catacombs",
+      "name_es": "Catacumbas Cenicientas",
+      "city_en": "Karluin",
+      "city_es": "Karluin",
+      "recommended_level": 40,
+      "palette": {
+        "primary": "#64748B",
+        "secondary": "#94A3B8",
+        "stone": "#334155",
+        "accent": "#A855F7"
+      },
+      "flora": ["ashen_moss", "dry_crypt_vine", "pale_crypt_flower", "dark_shroom"],
+      "mobs": ["crypt_skeleton", "ruin_gargoyle"],
+      "boss": {
+        "id": "fuscus_colossus",
+        "name_en": "Fuscus the Vacant Colossus",
+        "name_es": "Fuscus el Coloso Vacío",
+        "bars": 4
+      },
+      "weapons": ["crypt_longsword", "gargoyle_dagger", "obsidian_claymore"]
+    },
+    {
+      "floor": 6,
+      "id": "floor_6",
+      "name_en": "Terraced Labyrinths",
+      "name_es": "Laberintos Escalonados",
+      "city_en": "Strum",
+      "city_es": "Strum",
+      "recommended_level": 50,
+      "palette": {
+        "primary": "#EAB308",
+        "secondary": "#FACC15",
+        "stone": "#9CA3AF",
+        "accent": "#38BDF8"
+      },
+      "flora": ["golden_grass", "geometric_ivy", "trimmed_hedge"],
+      "mobs": ["puzzle_automaton", "labyrinth_hound"],
+      "boss": {
+        "id": "aureus_labyrinth_keeper",
+        "name_en": "Aureus the Labyrinth Keeper",
+        "name_es": "Aureus el Guardián del Laberinto",
+        "bars": 4
+      },
+      "weapons": ["gilded_blade", "lambent_light", "automaton_greatsword"]
+    },
+    {
+      "floor": 7,
+      "id": "floor_7",
+      "name_en": "Gilded Hills",
+      "name_es": "Colinas Doradas",
+      "city_en": "Ronde",
+      "city_es": "Ronde",
+      "recommended_level": 60,
+      "palette": {
+        "primary": "#DC2626",
+        "secondary": "#F59E0B",
+        "stone": "#F1F5F9",
+        "accent": "#FBBF24"
+      },
+      "flora": ["crimson_rose", "golden_bloom", "ornate_shrub", "cypress_tree"],
+      "mobs": ["gilded_knight", "crimson_griffin"],
+      "boss": {
+        "id": "aurelia_gilded_seraph",
+        "name_en": "Aurelia the Gilded Seraph",
+        "name_es": "Aurelia el Serafín Dorado",
+        "bars": 4
+      },
+      "weapons": ["royal_sabre", "crimson_rapier", "seraph_edge"]
+    },
+    {
+      "floor": 8,
+      "id": "floor_8",
+      "name_en": "High Mist Woods",
+      "name_es": "Bosques de Niebla Alta",
+      "city_en": "Nebula",
+      "city_es": "Nebula",
+      "recommended_level": 70,
+      "palette": {
+        "primary": "#1E3A8A",
+        "secondary": "#3B82F6",
+        "stone": "#475569",
+        "accent": "#93C5FD"
+      },
+      "flora": ["tall_conifer", "blue_lichen", "nocturnal_bloom", "hanging_mist_moss"],
+      "mobs": ["mist_wolf", "spectral_stalker"],
+      "boss": {
+        "id": "fenrir_mist_alpha",
+        "name_en": "Fenrir the Mist Alpha",
+        "name_es": "Fenrir el Alfa de la Niebla",
+        "bars": 4
+      },
+      "weapons": ["mist_katana", "nocturne_dagger", "frost_broadsword"]
+    },
+    {
+      "floor": 9,
+      "id": "floor_9",
+      "name_en": "Crystalline Volcanic Mines",
+      "name_es": "Minas Cristalinas Volcánicas",
+      "city_en": "Basaltia",
+      "city_es": "Basaltia",
+      "recommended_level": 80,
+      "palette": {
+        "primary": "#7C3AED",
+        "secondary": "#EF4444",
+        "stone": "#1E293B",
+        "accent": "#38BDF8"
+      },
+      "flora": ["growing_crystal", "thermal_lichen", "ash_sprout"],
+      "mobs": ["magma_golem", "crystal_wyvern"],
+      "boss": {
+        "id": "ignis_crystal_dragon",
+        "name_en": "Ignis the Crystal Dragon",
+        "name_es": "Ignis el Dragón de Cristal",
+        "bars": 4
+      },
+      "weapons": ["dark_repulsor", "volcanic_greatsword", "crystal_stiletto"]
+    },
+    {
+      "floor": 10,
+      "id": "floor_10",
+      "name_en": "Eastern Citadel",
+      "name_es": "Ciudadela Oriental",
+      "city_en": "Kagura",
+      "city_es": "Kagura",
+      "recommended_level": 90,
+      "palette": {
+        "primary": "#F43F5E",
+        "secondary": "#FB923C",
+        "stone": "#3F3F46",
+        "accent": "#FDE047"
+      },
+      "flora": ["eastern_bamboo", "autumn_maple", "zen_moss", "cherry_blossom"],
+      "mobs": ["samurai_sentinel", "onmyo_oni"],
+      "boss": {
+        "id": "kagero_crimson_shogun",
+        "name_en": "Kagero the Crimson Shogun",
+        "name_es": "Kagero el Shogun Carmesí",
+        "bars": 4
+      },
+      "weapons": ["karakurenai", "shogun_odachi", "zen_wakizashi"]
+    }
+  ]
+}
