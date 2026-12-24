@@ -4,12 +4,18 @@ Deterministic asset generator and validator for the Aincrad mod.
 Generates Phase 1 base UI, tier 1 weapons, crystals, and validates all PNGs.
 """
 
+import json
 import os
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-TEX_ROOT = ROOT / "src" / "main" / "resources" / "assets" / "aincrad" / "textures"
+ASSETS_ROOT = ROOT / "src" / "main" / "resources" / "assets" / "aincrad"
+TEX_ROOT = ASSETS_ROOT / "textures"
+
+HANDHELD_ITEMS = {"anneal_blade", "iron_rapier", "kobold_dagger", "elucidator"}
+GENERATED_ITEMS = {"col_coin", "healing_crystal", "antidote_crystal", "teleport_crystal", "coat_of_midnight"}
+ALL_ITEMS = sorted(HANDHELD_ITEMS | GENERATED_ITEMS)
 
 # Domain palettes (hex -> RGBA)
 def hex_rgba(h: str, a: int = 255) -> tuple[int, int, int, int]:
@@ -216,6 +222,28 @@ def generate_item_assets() -> list[str]:
     return generated
 
 
+def generate_item_jsons() -> None:
+    for item_id in ALL_ITEMS:
+        item_def_path = ASSETS_ROOT / "items" / f"{item_id}.json"
+        item_def_path.parent.mkdir(parents=True, exist_ok=True)
+        item_def_path.write_text(json.dumps({
+            "model": {
+                "type": "minecraft:model",
+                "model": f"aincrad:item/{item_id}"
+            }
+        }, indent=2) + "\n", encoding="utf-8")
+
+        parent = "minecraft:item/handheld" if item_id in HANDHELD_ITEMS else "minecraft:item/generated"
+        model_path = ASSETS_ROOT / "models" / "item" / f"{item_id}.json"
+        model_path.parent.mkdir(parents=True, exist_ok=True)
+        model_path.write_text(json.dumps({
+            "parent": parent,
+            "textures": {
+                "layer0": f"aincrad:item/{item_id}"
+            }
+        }, indent=2) + "\n", encoding="utf-8")
+
+
 def validate_assets(expected_files: list[str]) -> bool:
     print("=== Aincrad Asset Validation Report ===")
     all_ok = True
@@ -237,7 +265,18 @@ def validate_assets(expected_files: list[str]) -> bool:
             if not ok:
                 all_ok = False
             print(f"[{status}] {rel} | {w}x{h} | {mode} | non-empty: {pct:.1f}%")
-    print(f"Total validated: {len(expected_files)} | Status: {'PASS' if all_ok else 'FAIL'}")
+
+    for item_id in ALL_ITEMS:
+        has_def = (ASSETS_ROOT / "items" / f"{item_id}.json").exists()
+        has_model = (ASSETS_ROOT / "models" / "item" / f"{item_id}.json").exists()
+        has_tex = (TEX_ROOT / "item" / f"{item_id}.png").exists()
+        if not (has_def and has_model and has_tex):
+            print(f"[FAIL] Item {item_id} incomplete: def={has_def}, model={has_model}, tex={has_tex}")
+            all_ok = False
+        else:
+            print(f"[OK] Item {item_id}: items/{item_id}.json + models/item/{item_id}.json + textures/item/{item_id}.png")
+
+    print(f"Total textures: {len(expected_files)} | Total items: {len(ALL_ITEMS)} | Status: {'PASS' if all_ok else 'FAIL'}")
     return all_ok
 
 
@@ -245,6 +284,7 @@ def main() -> int:
     files = []
     files.extend(generate_ui_assets())
     files.extend(generate_item_assets())
+    generate_item_jsons()
     ok = validate_assets(files)
     return 0 if ok else 1
 
