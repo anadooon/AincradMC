@@ -16,14 +16,14 @@
 - [x] Crear `data_manifest.json` con los 10 pisos, paletas, flora, mobs, jefes y armas
 
 ## Fase 1 — Core, Datos, Red y Assets Pipeline
-- [ ] Actualizar `gradle.properties` (`mod_group_id=com.anadooon.aincrad`) y `neoforge.mods.toml`
-- [ ] Estructura de paquetes base (`com.anadooon.aincrad.*`) y `AincradMod`
-- [ ] Configuraciones (`AincradServerConfig`, `AincradClientConfig`)
-- [ ] Datos persistentes (`AincradWorldData`, `PlayerSaoData`, `PartyManager`)
-- [ ] Paquetes de red validados en servidor (`SyncPlayerSaoDataPacket`, `TriggerSwordSkillPacket`, `TeleportFloorPacket`, `PartyActionPacket`, `ShopTransactionPacket`, `SwitchAlertPacket`)
-- [ ] Script `tools/generate_assets.py` (base UI + armas tier 1 + cristales + validación automática)
-- [ ] Traducciones base `es_es.json` y `en_us.json`
-- [ ] Compilación `./gradlew build` en verde
+- [x] Actualizar `gradle.properties` (`mod_group_id=com.anadooon.aincrad`) y `neoforge.mods.toml`
+- [x] Estructura de paquetes base (`com.anadooon.aincrad.*`) y `AincradMod`
+- [x] Configuraciones (`AincradServerConfig`, `AincradClientConfig`)
+- [x] Datos persistentes (`AincradWorldData`, `PlayerSaoData`, `PartyManager`)
+- [x] Paquetes de red validados en servidor (`SyncPlayerSaoDataPacket`, `TriggerSwordSkillPacket`, `TeleportFloorPacket`, `PartyActionPacket`, `ShopTransactionPacket`, `SwitchAlertPacket`)
+- [x] Script `tools/generate_assets.py` (base UI + armas tier 1 + cristales + validación automática)
+- [x] Traducciones base `es_es.json` y `en_us.json`
+- [x] Compilación `./gradlew build` en verde
 
 ## Fase 2 — UI, HUD, Menús y Economía
 - [ ] `SaoHudOverlay` (hexágono/barra jugador, HP dinámico, cursor, lista Party)

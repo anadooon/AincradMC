@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""
+Deterministic asset generator and validator for the Aincrad mod.
+Generates Phase 1 base UI, tier 1 weapons, crystals, and validates all PNGs.
+"""
+
+import os
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+TEX_ROOT = ROOT / "src" / "main" / "resources" / "assets" / "aincrad" / "textures"
+
+# Domain palettes (hex -> RGBA)
+def hex_rgba(h: str, a: int = 255) -> tuple[int, int, int, int]:
+    h = h.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+OUTLINE = hex_rgba("#111827")
+UI_BG = hex_rgba("#1B2026", 215)
+UI_BORDER = hex_rgba("#F4F7FA", 230)
+UI_ACCENT = hex_rgba("#38BDF8", 255)
+
+GREEN_CURSOR = hex_rgba("#22C55E")
+ORANGE_CURSOR = hex_rgba("#F59E0B")
+RED_CURSOR = hex_rgba("#EF4444")
+
+STEEL_LIGHT = hex_rgba("#E2E8F0")
+STEEL_MID = hex_rgba("#94A3B8")
+STEEL_DARK = hex_rgba("#475569")
+GOLD_LIGHT = hex_rgba("#FDE047")
+GOLD_MID = hex_rgba("#EAB308")
+GOLD_DARK = hex_rgba("#A16207")
+WOOD_MID = hex_rgba("#78350F")
+WOOD_DARK = hex_rgba("#451A03")
+
+
+def is_power_of_two(n: int) -> bool:
+    return n > 0 and (n & (n - 1)) == 0
+
+
+def save_png(img: Image.Image, rel_path: str) -> Path:
+    out = TEX_ROOT / rel_path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, "PNG")
+    return out
+
+
+def generate_ui_assets() -> list[str]:
+    generated = []
+
+    # 1. HUD Panel (16x16 9-slice base)
+    panel = Image.new("RGBA", (16, 16), UI_BG)
+    d = ImageDraw.Draw(panel)
+    d.rectangle([0, 0, 15, 15], outline=UI_BORDER)
+    save_png(panel, "gui/hud_panel.png")
+    generated.append("gui/hud_panel.png")
+
+    # 2. HUD Bar Frame (32x16)
+    bar = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bar)
+    d.rectangle([0, 2, 31, 13], fill=UI_BG, outline=UI_BORDER)
+    d.line([1, 3, 30, 3], fill=UI_ACCENT)
+    save_png(bar, "gui/hud_bar_frame.png")
+    generated.append("gui/hud_bar_frame.png")
+
+    # 3. Cursors (16x16 diamond/polygon)
+    for name, color in [
+        ("cursor_green", GREEN_CURSOR),
+        ("cursor_orange", ORANGE_CURSOR),
+        ("cursor_red", RED_CURSOR),
+    ]:
+        c = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(c)
+        pts = [(8, 2), (14, 8), (8, 14), (2, 8)]
+        d.polygon(pts, fill=color, outline=OUTLINE)
+        save_png(c, f"gui/{name}.png")
+        generated.append(f"gui/{name}.png")
+
+    # 4. GUI Icons (16x16)
+    # icon_col
+    col = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(col)
+    d.ellipse([2, 2, 13, 13], fill=GOLD_MID, outline=OUTLINE)
+    d.ellipse([4, 4, 11, 11], fill=GOLD_LIGHT, outline=GOLD_DARK)
+    save_png(col, "gui/icon_col.png")
+    generated.append("gui/icon_col.png")
+
+    # icon_sword
+    sw = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(sw)
+    d.line([3, 12, 12, 3], fill=STEEL_LIGHT, width=2)
+    d.line([3, 9, 6, 12], fill=GOLD_MID, width=2)
+    save_png(sw, "gui/icon_sword.png")
+    generated.append("gui/icon_sword.png")
+
+    # icon_party
+    pt = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pt)
+    d.ellipse([5, 2, 10, 7], fill=UI_ACCENT, outline=OUTLINE)
+    d.rectangle([4, 8, 11, 13], fill=UI_BORDER, outline=OUTLINE)
+    save_png(pt, "gui/icon_party.png")
+    generated.append("gui/icon_party.png")
+
+    # icon_map
+    mp = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(mp)
+    d.rectangle([2, 2, 13, 13], fill=UI_BG, outline=UI_ACCENT)
+    d.ellipse([6, 6, 9, 9], fill=UI_ACCENT)
+    save_png(mp, "gui/icon_map.png")
+    generated.append("gui/icon_map.png")
+
+    return generated
+
+
+def draw_sword(blade_light, blade_mid, guard_col, hilt_col) -> Image.Image:
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    # Diagonal blade from (13,2) to (5,10)
+    for i in range(9):
+        x = 13 - i
+        y = 2 + i
+        px[x, y] = blade_light
+        if x - 1 >= 0:
+            px[x - 1, y] = blade_mid
+        if y + 1 < 16:
+            px[x, y + 1] = OUTLINE
+    # Crossguard
+    for gx, gy in [(3, 9), (4, 10), (5, 11), (6, 12)]:
+        px[gx, gy] = guard_col
+    # Hilt & Pommel
+    px[3, 12] = hilt_col
+    px[2, 13] = hilt_col
+    px[1, 14] = OUTLINE
+    return img
+
+
+def generate_item_assets() -> list[str]:
+    generated = []
+
+    # Tier 1 Weapons
+    save_png(draw_sword(STEEL_LIGHT, STEEL_MID, GOLD_MID, WOOD_MID), "item/anneal_blade.png")
+    generated.append("item/anneal_blade.png")
+
+    save_png(draw_sword(STEEL_LIGHT, UI_ACCENT, STEEL_DARK, WOOD_DARK), "item/iron_rapier.png")
+    generated.append("item/iron_rapier.png")
+
+    # Kobold Dagger (shorter blade)
+    dag = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(dag)
+    d.line([6, 9, 11, 4], fill=STEEL_LIGHT, width=2)
+    d.line([4, 8, 7, 11], fill=STEEL_DARK, width=1)
+    d.line([3, 12, 5, 10], fill=WOOD_MID, width=2)
+    save_png(dag, "item/kobold_dagger.png")
+    generated.append("item/kobold_dagger.png")
+
+    # Crystals (16x16 diamond crystals)
+    crystals = [
+        ("healing_crystal", hex_rgba("#FCA5A5"), hex_rgba("#EF4444")),
+        ("antidote_crystal", hex_rgba("#86EFAC"), hex_rgba("#22C55E")),
+        ("teleport_crystal", hex_rgba("#93C5FD"), hex_rgba("#38BDF8")),
+    ]
+    for name, light, mid in crystals:
+        c = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(c)
+        d.polygon([(8, 1), (13, 8), (8, 14), (3, 8)], fill=mid, outline=OUTLINE)
+        d.polygon([(8, 2), (10, 8), (8, 12), (5, 8)], fill=light)
+        save_png(c, f"item/{name}.png")
+        generated.append(f"item/{name}.png")
+
+    # Col coin item
+    col = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(col)
+    d.ellipse([2, 2, 13, 13], fill=GOLD_MID, outline=OUTLINE)
+    d.ellipse([4, 4, 11, 11], fill=GOLD_LIGHT, outline=GOLD_DARK)
+    save_png(col, "item/col_coin.png")
+    generated.append("item/col_coin.png")
+
+    return generated
+
+
+def validate_assets(expected_files: list[str]) -> bool:
+    print("=== Aincrad Asset Validation Report ===")
+    all_ok = True
+    for rel in expected_files:
+        path = TEX_ROOT / rel
+        if not path.exists():
+            print(f"[FAIL] Missing: {rel}")
+            all_ok = False
+            continue
+        with Image.open(path) as img:
+            w, h = img.size
+            mode = img.mode
+            pixels = list(img.getdata())
+            non_empty = sum(1 for p in pixels if len(p) == 4 and p[3] > 0)
+            pct = (non_empty / len(pixels)) * 100.0 if pixels else 0.0
+            po2 = is_power_of_two(w) and is_power_of_two(h)
+            ok = (mode == "RGBA") and po2 and (pct > 0.0)
+            status = "OK" if ok else "FAIL"
+            if not ok:
+                all_ok = False
+            print(f"[{status}] {rel} | {w}x{h} | {mode} | non-empty: {pct:.1f}%")
+    print(f"Total validated: {len(expected_files)} | Status: {'PASS' if all_ok else 'FAIL'}")
+    return all_ok
+
+
+def main() -> int:
+    files = []
+    files.extend(generate_ui_assets())
+    files.extend(generate_item_assets())
+    ok = validate_assets(files)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

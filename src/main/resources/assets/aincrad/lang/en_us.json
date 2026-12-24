@@ -1,13 +1,19 @@
 {
-  "itemGroup.aincrad": "Example Mod Tab",
-  "block.aincrad.example_block": "Example Block",
-  "item.aincrad.example_item": "Example Item",
-
-  "aincrad.configuration.title": "Aincrad Configs",
-  "aincrad.configuration.section.aincrad.common.toml": "Aincrad Configs",
-  "aincrad.configuration.section.aincrad.common.toml.title": "Aincrad Configs",
-  "aincrad.configuration.items": "Item List",
-  "aincrad.configuration.logDirtBlock": "Log Dirt Block",
-  "aincrad.configuration.magicNumberIntroduction": "Magic Number Text",
-  "aincrad.configuration.magicNumber": "Magic Number"
+  "itemGroup.aincrad": "Aincrad",
+  "hud.aincrad.level": "LV %s",
+  "hud.aincrad.col": "%s Col",
+  "hud.aincrad.floor": "Floor %s",
+  "hud.aincrad.switch": "SWITCH!",
+  "menu.aincrad.stats": "Stats",
+  "menu.aincrad.equipment": "Equipment",
+  "menu.aincrad.items": "Items",
+  "menu.aincrad.party": "Party",
+  "menu.aincrad.teleport": "Teleport",
+  "item.aincrad.anneal_blade": "Anneal Blade",
+  "item.aincrad.iron_rapier": "Iron Rapier",
+  "item.aincrad.kobold_dagger": "Kobold Dagger",
+  "item.aincrad.healing_crystal": "Healing Crystal",
+  "item.aincrad.antidote_crystal": "Antidote Crystal",
+  "item.aincrad.teleport_crystal": "Teleport Crystal",
+  "item.aincrad.col_coin": "Col"
 }

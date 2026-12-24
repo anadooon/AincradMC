@@ -1,0 +1,19 @@
+{
+  "itemGroup.aincrad": "Aincrad",
+  "hud.aincrad.level": "NV %s",
+  "hud.aincrad.col": "%s Col",
+  "hud.aincrad.floor": "Piso %s",
+  "hud.aincrad.switch": "¡SWITCH!",
+  "menu.aincrad.stats": "Estadísticas",
+  "menu.aincrad.equipment": "Equipamiento",
+  "menu.aincrad.items": "Objetos",
+  "menu.aincrad.party": "Grupo",
+  "menu.aincrad.teleport": "Teletransporte",
+  "item.aincrad.anneal_blade": "Espada Templada",
+  "item.aincrad.iron_rapier": "Estoque de Hierro",
+  "item.aincrad.kobold_dagger": "Daga Kobold",
+  "item.aincrad.healing_crystal": "Cristal de Curación",
+  "item.aincrad.antidote_crystal": "Cristal Antídoto",
+  "item.aincrad.teleport_crystal": "Cristal de Teletransporte",
+  "item.aincrad.col_coin": "Col"
+}
