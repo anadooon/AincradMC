@@ -26,23 +26,23 @@
 - [x] Compilación `./gradlew build` en verde
 
 ## Fase 2 — UI, HUD, Menús y Economía
-- [ ] `SaoHudOverlay` (hexágono/barra jugador, HP dinámico, cursor, lista Party)
-- [ ] `BossBarOverlay` (múltiples barras apiladas con contador `x3`, `x2`, `x1`)
-- [ ] `SwitchAlertOverlay`
-- [ ] `SaoMenuScreen` (tabs Stats, Equipment, Items/Cristales, Party, Floor Teleport)
-- [ ] `ColManager` y economía base
-- [ ] `DeathHandler` + `DeathShardsParticle` + modos de muerte configurables
-- [ ] Cristales funcionales (Healing, Antidote, Teleport)
-- [ ] Compilación `./gradlew build` en verde
+- [x] `SaoHudOverlay` (hexágono/barra jugador, HP dinámico, cursor, lista Party)
+- [x] `BossBarOverlay` (múltiples barras apiladas con contador `x3`, `x2`, `x1`)
+- [x] `SwitchAlertOverlay`
+- [x] `SaoMenuScreen` (tabs Stats, Equipment, Items/Cristales, Party, Floor Teleport)
+- [x] `ColManager` y economía base
+- [x] `DeathHandler` + `DeathShardsParticle` + modos de muerte configurables
+- [x] Cristales funcionales (Healing, Antidote, Teleport)
+- [x] Compilación `./gradlew build` en verde
 
 ## Fase 3 — Combate, Armas y Sword Skills
-- [ ] `SaoWeaponItem` (1H, Rapier, Daga, 2H, icónicas) y `SaoArmorItem`
-- [ ] `SwordSkill`, `SwordSkillRegistry` (Slant, Vertical, Horizontal, Sonic Leap, Rage Spike, Linear, Starburst Stream)
-- [ ] `SwordSkillHandler` (cooldown, post-motion delay, impulso servidor, impacto geométrico)
-- [ ] `SwordSkillTrailRenderer` + `SkillSlashParticle`
-- [ ] `DualWieldHandler` y `SwitchMechanicHandler`
-- [ ] `ForgeUpgradeService` (+1 a +10)
-- [ ] Compilación `./gradlew build` en verde
+- [x] `SaoWeaponItem` (1H, Rapier, Daga, 2H, icónicas) y `SaoArmorItem`
+- [x] `SwordSkill`, `SwordSkillRegistry` (Slant, Vertical, Horizontal, Sonic Leap, Rage Spike, Linear, Starburst Stream)
+- [x] `SwordSkillHandler` (cooldown, post-motion delay, impulso servidor, impacto geométrico)
+- [x] `SwordSkillTrailRenderer` + `SkillSlashParticle` + `PlayerCursorRenderer`
+- [x] `DualWieldHandler` y `SwitchMechanicHandler`
+- [x] `ForgeUpgradeService` (+1 a +10)
+- [x] Compilación `./gradlew build` en verde
 
 ## Fase 4 — Vertical Slice Completo del Piso 1
 - [ ] Dimensión `aincrad:floor_1` y bioma de praderas luminosas

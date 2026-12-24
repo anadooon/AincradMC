@@ -1,8 +1,7 @@
 package com.anadooon.aincrad.network;
 
 import com.anadooon.aincrad.AincradMod;
-import com.anadooon.aincrad.core.data.PlayerSaoData;
-import com.anadooon.aincrad.registry.ModDataAttachments;
+import com.anadooon.aincrad.combat.SwordSkillHandler;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -28,14 +27,9 @@ public record TriggerSwordSkillPacket(String skillId) implements CustomPacketPay
 
     public static void handleServer(TriggerSwordSkillPacket pkt, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (!(context.player() instanceof ServerPlayer player) || !player.isAlive()) {
-                return;
+            if (context.player() instanceof ServerPlayer player) {
+                SwordSkillHandler.executeSkill(player, pkt.skillId());
             }
-            PlayerSaoData data = player.getData(ModDataAttachments.PLAYER_SAO_DATA);
-            if (!data.hasSkill(pkt.skillId()) || data.getCooldown(pkt.skillId()) > 0) {
-                return;
-            }
-            AincradMod.LOGGER.debug("Player {} triggered Sword Skill {}", player.getName().getString(), pkt.skillId());
         });
     }
 }

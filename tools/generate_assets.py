@@ -110,6 +110,15 @@ def generate_ui_assets() -> list[str]:
     save_png(mp, "gui/icon_map.png")
     generated.append("gui/icon_map.png")
 
+    # icon_stats
+    st = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(st)
+    d.rectangle([2, 9, 4, 13], fill=UI_ACCENT, outline=OUTLINE)
+    d.rectangle([6, 5, 8, 13], fill=UI_BORDER, outline=OUTLINE)
+    d.rectangle([10, 2, 12, 13], fill=UI_ACCENT, outline=OUTLINE)
+    save_png(st, "gui/icon_stats.png")
+    generated.append("gui/icon_stats.png")
+
     return generated
 
 
@@ -175,6 +184,34 @@ def generate_item_assets() -> list[str]:
     d.ellipse([4, 4, 11, 11], fill=GOLD_LIGHT, outline=GOLD_DARK)
     save_png(col, "item/col_coin.png")
     generated.append("item/col_coin.png")
+
+    # Elucidator (dark obsidian blade with cyan/silver edge)
+    save_png(draw_sword(hex_rgba("#CBD5E1"), hex_rgba("#1E293B"), hex_rgba("#334155"), hex_rgba("#0F172A")), "item/elucidator.png")
+    generated.append("item/elucidator.png")
+
+    # Coat of Midnight (16x16 dark coat)
+    coat = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(coat)
+    d.rectangle([4, 2, 11, 13], fill=hex_rgba("#1E293B"), outline=OUTLINE)
+    d.rectangle([2, 3, 4, 11], fill=hex_rgba("#334155"), outline=OUTLINE)
+    d.rectangle([11, 3, 13, 11], fill=hex_rgba("#334155"), outline=OUTLINE)
+    d.line([7, 3, 7, 12], fill=UI_ACCENT)
+    save_png(coat, "item/coat_of_midnight.png")
+    generated.append("item/coat_of_midnight.png")
+
+    # Death shard particle (16x16 triangular/diamond shard)
+    shard = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(shard)
+    d.polygon([(8, 1), (13, 8), (8, 14), (3, 8)], fill=hex_rgba("#E0F2FE"), outline=hex_rgba("#38BDF8"))
+    save_png(shard, "particle/death_shard.png")
+    generated.append("particle/death_shard.png")
+
+    # Skill slash particle (16x16 diagonal arc)
+    slash = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(slash)
+    d.arc([1, 1, 14, 14], start=210, end=30, fill=UI_ACCENT, width=2)
+    save_png(slash, "particle/skill_slash.png")
+    generated.append("particle/skill_slash.png")
 
     return generated
 
