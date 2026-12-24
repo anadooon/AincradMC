@@ -4,6 +4,7 @@ import com.anadooon.aincrad.AincradMod;
 import com.anadooon.aincrad.item.SaoArmorItem;
 import com.anadooon.aincrad.item.SaoWeaponItem;
 import com.anadooon.aincrad.item.crystals.SaoCrystalItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -52,6 +53,17 @@ public final class ModItems {
             "coat_of_midnight",
             props -> new SaoArmorItem(8.0, 5, props)
     );
+
+    // BlockItems
+    public static final DeferredItem<BlockItem> CITY_STONE_ITEM = ITEMS.registerSimpleBlockItem("city_stone", ModBlocks.CITY_STONE);
+    public static final DeferredItem<BlockItem> DUNGEON_WALL_ITEM = ITEMS.registerSimpleBlockItem("dungeon_wall", ModBlocks.DUNGEON_WALL);
+    public static final DeferredItem<BlockItem> BOSS_DOOR_ITEM = ITEMS.registerSimpleBlockItem("boss_door", ModBlocks.BOSS_DOOR);
+    public static final DeferredItem<BlockItem> TELEPORT_GATE_ITEM = ITEMS.registerSimpleBlockItem("teleport_gate", ModBlocks.TELEPORT_GATE);
+    public static final DeferredItem<BlockItem> FORGE_ANVIL_ITEM = ITEMS.registerSimpleBlockItem("forge_anvil", ModBlocks.FORGE_ANVIL);
+    public static final DeferredItem<BlockItem> WILD_WHEAT_ITEM = ITEMS.registerSimpleBlockItem("wild_wheat", ModBlocks.WILD_WHEAT);
+    public static final DeferredItem<BlockItem> AZURE_BLOSSOM_ITEM = ITEMS.registerSimpleBlockItem("azure_blossom", ModBlocks.AZURE_BLOSSOM);
+    public static final DeferredItem<BlockItem> WHITE_STARFLOWER_ITEM = ITEMS.registerSimpleBlockItem("white_starflower", ModBlocks.WHITE_STARFLOWER);
+    public static final DeferredItem<BlockItem> BERRY_BUSH_ITEM = ITEMS.registerSimpleBlockItem("berry_bush", ModBlocks.BERRY_BUSH);
 
     private ModItems() {
     }

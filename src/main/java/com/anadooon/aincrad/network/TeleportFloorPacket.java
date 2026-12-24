@@ -1,7 +1,7 @@
 package com.anadooon.aincrad.network;
 
 import com.anadooon.aincrad.AincradMod;
-import com.anadooon.aincrad.core.data.AincradWorldData;
+import com.anadooon.aincrad.world.FloorManager;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -33,11 +33,7 @@ public record TeleportFloorPacket(int targetFloor) implements CustomPacketPayloa
             if (pkt.targetFloor() < 1 || pkt.targetFloor() > 10) {
                 return;
             }
-            AincradWorldData worldData = AincradWorldData.get(player.level().getServer());
-            if (!worldData.isFloorUnlocked(pkt.targetFloor())) {
-                return;
-            }
-            AincradMod.LOGGER.debug("Player {} requested teleport to floor {}", player.getName().getString(), pkt.targetFloor());
+            FloorManager.teleportToFloor(player, pkt.targetFloor());
         });
     }
 }

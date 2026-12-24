@@ -15,7 +15,10 @@ TEX_ROOT = ASSETS_ROOT / "textures"
 
 HANDHELD_ITEMS = {"anneal_blade", "iron_rapier", "kobold_dagger", "elucidator"}
 GENERATED_ITEMS = {"col_coin", "healing_crystal", "antidote_crystal", "teleport_crystal", "coat_of_midnight"}
-ALL_ITEMS = sorted(HANDHELD_ITEMS | GENERATED_ITEMS)
+CUBE_BLOCKS = {"city_stone", "dungeon_wall", "boss_door", "teleport_gate", "forge_anvil"}
+CROSS_BLOCKS = {"wild_wheat", "azure_blossom", "white_starflower", "berry_bush"}
+ALL_BLOCKS = sorted(CUBE_BLOCKS | CROSS_BLOCKS)
+ALL_ITEMS = sorted(HANDHELD_ITEMS | GENERATED_ITEMS | CUBE_BLOCKS | CROSS_BLOCKS)
 
 # Domain palettes (hex -> RGBA)
 def hex_rgba(h: str, a: int = 255) -> tuple[int, int, int, int]:
@@ -219,10 +222,83 @@ def generate_item_assets() -> list[str]:
     save_png(slash, "particle/skill_slash.png")
     generated.append("particle/skill_slash.png")
 
+    # Block textures (16x16)
+    block_colors = {
+        "city_stone": (hex_rgba("#CBD5E1"), hex_rgba("#94A3B8")),
+        "dungeon_wall": (hex_rgba("#475569"), hex_rgba("#334155")),
+        "boss_door": (hex_rgba("#78350F"), hex_rgba("#F59E0B")),
+        "teleport_gate": (hex_rgba("#1E293B"), hex_rgba("#38BDF8")),
+        "forge_anvil": (hex_rgba("#334155"), hex_rgba("#64748B")),
+    }
+    for b_id, (fill_c, border_c) in block_colors.items():
+        b = Image.new("RGBA", (16, 16), fill_c)
+        d = ImageDraw.Draw(b)
+        d.rectangle([0, 0, 15, 15], outline=border_c)
+        save_png(b, f"block/{b_id}.png")
+        generated.append(f"block/{b_id}.png")
+
+    # Flora textures (16x16 cross)
+    flora_colors = {
+        "wild_wheat": (hex_rgba("#22C55E"), hex_rgba("#FDE047")),
+        "azure_blossom": (hex_rgba("#15803D"), hex_rgba("#38BDF8")),
+        "white_starflower": (hex_rgba("#22C55E"), hex_rgba("#F8FAFC")),
+        "berry_bush": (hex_rgba("#166534"), hex_rgba("#EF4444")),
+    }
+    for f_id, (stem_c, bloom_c) in flora_colors.items():
+        fl = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(fl)
+        d.line([8, 15, 8, 6], fill=stem_c, width=2)
+        d.line([5, 12, 8, 9], fill=stem_c, width=1)
+        d.line([11, 11, 8, 8], fill=stem_c, width=1)
+        d.ellipse([5, 2, 10, 7], fill=bloom_c)
+        save_png(fl, f"block/{f_id}.png")
+        generated.append(f"block/{f_id}.png")
+
+    # Entity skin textures (64x64 RGBA)
+    entity_palettes = {
+        "frenzy_boar": (hex_rgba("#78350F"), hex_rgba("#EF4444")),
+        "kobold_sentinel": (hex_rgba("#475569"), hex_rgba("#F59E0B")),
+        "illfang_kobold_lord": (hex_rgba("#1E293B"), hex_rgba("#EF4444")),
+        "merchant_npc": (hex_rgba("#0EA5E9"), hex_rgba("#FDE047")),
+        "blacksmith_npc": (hex_rgba("#334155"), hex_rgba("#F97316")),
+    }
+    for ent_id, (body_c, accent_c) in entity_palettes.items():
+        skin = Image.new("RGBA", (64, 64), body_c)
+        d = ImageDraw.Draw(skin)
+        # Eyes on head front (8,8..16,16)
+        d.rectangle([9, 11, 10, 12], fill=accent_c)
+        d.rectangle([13, 11, 14, 12], fill=accent_c)
+        # Chest accent on torso front (20,20..28,32)
+        d.rectangle([21, 22, 26, 25], fill=accent_c)
+        save_png(skin, f"entity/{ent_id}.png")
+        generated.append(f"entity/{ent_id}.png")
+
     return generated
 
 
 def generate_item_jsons() -> None:
+    for block_id in ALL_BLOCKS:
+        bs_path = ASSETS_ROOT / "blockstates" / f"{block_id}.json"
+        bs_path.parent.mkdir(parents=True, exist_ok=True)
+        bs_path.write_text(json.dumps({
+            "variants": {
+                "": {"model": f"aincrad:block/{block_id}"}
+            }
+        }, indent=2) + "\n", encoding="utf-8")
+
+        bm_path = ASSETS_ROOT / "models" / "block" / f"{block_id}.json"
+        bm_path.parent.mkdir(parents=True, exist_ok=True)
+        if block_id in CUBE_BLOCKS:
+            bm_path.write_text(json.dumps({
+                "parent": "minecraft:block/cube_all",
+                "textures": {"all": f"aincrad:block/{block_id}"}
+            }, indent=2) + "\n", encoding="utf-8")
+        else:
+            bm_path.write_text(json.dumps({
+                "parent": "minecraft:block/cross",
+                "textures": {"cross": f"aincrad:block/{block_id}"}
+            }, indent=2) + "\n", encoding="utf-8")
+
     for item_id in ALL_ITEMS:
         item_def_path = ASSETS_ROOT / "items" / f"{item_id}.json"
         item_def_path.parent.mkdir(parents=True, exist_ok=True)
@@ -233,15 +309,23 @@ def generate_item_jsons() -> None:
             }
         }, indent=2) + "\n", encoding="utf-8")
 
-        parent = "minecraft:item/handheld" if item_id in HANDHELD_ITEMS else "minecraft:item/generated"
         model_path = ASSETS_ROOT / "models" / "item" / f"{item_id}.json"
         model_path.parent.mkdir(parents=True, exist_ok=True)
-        model_path.write_text(json.dumps({
-            "parent": parent,
-            "textures": {
-                "layer0": f"aincrad:item/{item_id}"
-            }
-        }, indent=2) + "\n", encoding="utf-8")
+        if item_id in CUBE_BLOCKS:
+            model_path.write_text(json.dumps({
+                "parent": f"aincrad:block/{item_id}"
+            }, indent=2) + "\n", encoding="utf-8")
+        elif item_id in CROSS_BLOCKS:
+            model_path.write_text(json.dumps({
+                "parent": "minecraft:item/generated",
+                "textures": {"layer0": f"aincrad:block/{item_id}"}
+            }, indent=2) + "\n", encoding="utf-8")
+        else:
+            parent = "minecraft:item/handheld" if item_id in HANDHELD_ITEMS else "minecraft:item/generated"
+            model_path.write_text(json.dumps({
+                "parent": parent,
+                "textures": {"layer0": f"aincrad:item/{item_id}"}
+            }, indent=2) + "\n", encoding="utf-8")
 
 
 def validate_assets(expected_files: list[str]) -> bool:
@@ -269,12 +353,22 @@ def validate_assets(expected_files: list[str]) -> bool:
     for item_id in ALL_ITEMS:
         has_def = (ASSETS_ROOT / "items" / f"{item_id}.json").exists()
         has_model = (ASSETS_ROOT / "models" / "item" / f"{item_id}.json").exists()
-        has_tex = (TEX_ROOT / "item" / f"{item_id}.png").exists()
+        tex_rel = f"block/{item_id}.png" if item_id in ALL_BLOCKS else f"item/{item_id}.png"
+        has_tex = (TEX_ROOT / tex_rel).exists()
         if not (has_def and has_model and has_tex):
             print(f"[FAIL] Item {item_id} incomplete: def={has_def}, model={has_model}, tex={has_tex}")
             all_ok = False
         else:
-            print(f"[OK] Item {item_id}: items/{item_id}.json + models/item/{item_id}.json + textures/item/{item_id}.png")
+            print(f"[OK] Item {item_id}: items/{item_id}.json + models/item/{item_id}.json + textures/{tex_rel}")
+
+    for block_id in ALL_BLOCKS:
+        has_bs = (ASSETS_ROOT / "blockstates" / f"{block_id}.json").exists()
+        has_bm = (ASSETS_ROOT / "models" / "block" / f"{block_id}.json").exists()
+        if not (has_bs and has_bm):
+            print(f"[FAIL] Block {block_id} incomplete: blockstate={has_bs}, block_model={has_bm}")
+            all_ok = False
+        else:
+            print(f"[OK] Block {block_id}: blockstates/{block_id}.json + models/block/{block_id}.json")
 
     print(f"Total textures: {len(expected_files)} | Total items: {len(ALL_ITEMS)} | Status: {'PASS' if all_ok else 'FAIL'}")
     return all_ok

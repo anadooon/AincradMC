@@ -62,5 +62,16 @@
   "skill.aincrad.starburst_stream": "Starburst Stream",
   "effect.aincrad.paralysis": "Paralysis",
   "effect.aincrad.bleed": "Bleed",
-  "effect.aincrad.post_motion_freeze": "Post-Motion Delay"
+  "effect.aincrad.post_motion_freeze": "Post-Motion Delay",
+  "message.aincrad.floor_locked": "Floor %s is still locked.",
+  "message.aincrad.teleported_floor": "Teleported to Floor %s.",
+  "message.aincrad.boss_defeated": "%s defeated! Floor %s unlocked!",
+  "message.aincrad.forge_success": "Weapon refined to +%s!",
+  "message.aincrad.forge_fail": "Cannot refine: insufficient Col or max level reached.",
+  "npc.aincrad.merchant_greet": "Welcome, adventurer! Browse my wares.",
+  "npc.aincrad.blacksmith_greet": "Hold a weapon in your main hand to refine it.",
+  "npc.aincrad.quest_greet": "Clear Floor 1 to unlock the path to Floor 2.",
+  "command.aincrad.boss_spawned": "Illfang the Kobold Lord summoned.",
+  "command.aincrad.col_added": "Added %s Col.",
+  "command.aincrad.xp_added": "Added %s XP."
 }

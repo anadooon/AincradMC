@@ -62,5 +62,16 @@
   "skill.aincrad.starburst_stream": "Starburst Stream",
   "effect.aincrad.paralysis": "Parálisis",
   "effect.aincrad.bleed": "Hemorragia",
-  "effect.aincrad.post_motion_freeze": "Retraso Post-Movimiento"
+  "effect.aincrad.post_motion_freeze": "Retraso Post-Movimiento",
+  "message.aincrad.floor_locked": "El Piso %s sigue bloqueado.",
+  "message.aincrad.teleported_floor": "Teletransportado al Piso %s.",
+  "message.aincrad.boss_defeated": "¡%s derrotado! ¡Piso %s desbloqueado!",
+  "message.aincrad.forge_success": "¡Arma refinada a +%s!",
+  "message.aincrad.forge_fail": "No se pudo refinar: Col insuficiente o nivel máximo.",
+  "npc.aincrad.merchant_greet": "¡Bienvenido, aventurero! Mira mis mercancías.",
+  "npc.aincrad.blacksmith_greet": "Sostén un arma en tu mano principal para refinarla.",
+  "npc.aincrad.quest_greet": "Supera el Piso 1 para desbloquear el camino al Piso 2.",
+  "command.aincrad.boss_spawned": "Illfang el Señor Kobold invocado.",
+  "command.aincrad.col_added": "Añadidos %s Col.",
+  "command.aincrad.xp_added": "Añadidos %s XP."
 }

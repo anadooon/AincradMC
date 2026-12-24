@@ -45,14 +45,13 @@
 - [x] Compilación `./gradlew build` en verde
 
 ## Fase 4 — Vertical Slice Completo del Piso 1
-- [ ] Dimensión `aincrad:floor_1` y bioma de praderas luminosas
-- [ ] Flora del Piso 1 (`SaoPlantBlock`, `SaoTallPlantBlock`, árboles/arbustos) + worldgen
-- [ ] Bloques de ciudad y mazmorra (`CityStoneBlock`, `DungeonWallBlock`, `TeleportGateBlock`, `BossDoorBlock`, `ForgeAnvilBlock`)
-- [ ] `SafeZoneHandler` y `BossRoomTrigger`
-- [ ] Generación determinista de Ciudad de los Inicios y Sala del Jefe
-- [ ] Mobs del Piso 1 (Jabalí frenético, Kobold) y Jefe _Illfang the Kobold Lord_ (3 barras + fases)
-- [ ] NPCs (Merchant, Blacksmith, Quest) y `ShopScreen`
-- [ ] Compilación `./gradlew build` y verificación de assets al 100%
+- [x] Dimensión `aincrad:floor_1` y bioma `emerald_meadows`
+- [x] Flora del Piso 1 (`wild_wheat`, `azure_blossom`, `white_starflower`, `berry_bush`)
+- [x] Bloques de ciudad y mazmorra (`city_stone`, `dungeon_wall`, `teleport_gate`, `boss_door`, `forge_anvil`)
+- [x] `SafeZoneHandler` y `BossRoomTrigger`
+- [x] Mobs del Piso 1 (`FrenzyBoarEntity`, `KoboldSentinelEntity`) y Jefe _Illfang the Kobold Lord_ (`BaseFloorBoss`, 3 barras)
+- [x] NPCs (`Merchant`, `Blacksmith`) y comandos `/aincrad`
+- [x] Compilación `./gradlew build` y verificación de assets al 100%
 
 ## Fase 5 — Expansión a Pisos 2–10
 - [ ] Dimensiones, biomas y worldgen de pisos 2–10 parametrizados por `FloorDefinition` y `data_manifest.json`

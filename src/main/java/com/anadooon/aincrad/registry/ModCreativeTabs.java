@@ -26,6 +26,15 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.KOBOLD_DAGGER.get());
                         output.accept(ModItems.ELUCIDATOR.get());
                         output.accept(ModItems.COAT_OF_MIDNIGHT.get());
+                        output.accept(ModItems.CITY_STONE_ITEM.get());
+                        output.accept(ModItems.DUNGEON_WALL_ITEM.get());
+                        output.accept(ModItems.BOSS_DOOR_ITEM.get());
+                        output.accept(ModItems.TELEPORT_GATE_ITEM.get());
+                        output.accept(ModItems.FORGE_ANVIL_ITEM.get());
+                        output.accept(ModItems.WILD_WHEAT_ITEM.get());
+                        output.accept(ModItems.AZURE_BLOSSOM_ITEM.get());
+                        output.accept(ModItems.WHITE_STARFLOWER_ITEM.get());
+                        output.accept(ModItems.BERRY_BUSH_ITEM.get());
                     })
                     .build()
             );

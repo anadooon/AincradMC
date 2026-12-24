@@ -1,16 +1,21 @@
 package com.anadooon.aincrad.client;
 
+import com.anadooon.aincrad.AincradMod;
 import com.anadooon.aincrad.client.hud.BossBarOverlay;
 import com.anadooon.aincrad.client.hud.SaoHudOverlay;
 import com.anadooon.aincrad.client.hud.SwitchAlertOverlay;
 import com.anadooon.aincrad.client.particle.DeathShardsParticle;
 import com.anadooon.aincrad.client.particle.SkillSlashParticle;
+import com.anadooon.aincrad.client.render.SaoEntityRenderer;
 import com.anadooon.aincrad.client.render.SwordSkillTrailRenderer;
+import com.anadooon.aincrad.registry.ModEntities;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.anadooon.aincrad.client.screen.SaoMenuScreen;
 import com.anadooon.aincrad.item.SaoWeaponItem;
 import com.anadooon.aincrad.network.TriggerSwordSkillPacket;
 import com.anadooon.aincrad.registry.ModParticles;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -28,6 +33,7 @@ public final class AincradClientInit {
         modEventBus.addListener(ModKeybinds::register);
         modEventBus.addListener(AincradClientInit::registerGuiLayers);
         modEventBus.addListener(AincradClientInit::registerParticles);
+        modEventBus.addListener(AincradClientInit::registerEntityRenderers);
         NeoForge.EVENT_BUS.addListener(AincradClientInit::onClientTick);
         NeoForge.EVENT_BUS.addListener(AincradClientInit::onRenderGuiLayerPre);
     }
@@ -47,6 +53,19 @@ public final class AincradClientInit {
     private static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.DEATH_SHARDS.get(), DeathShardsParticle.Provider::new);
         event.registerSpriteSet(ModParticles.SKILL_SLASH.get(), SkillSlashParticle.Provider::new);
+    }
+
+    private static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.FRENZY_BOAR.get(),
+                ctx -> new SaoEntityRenderer(ctx, Identifier.fromNamespaceAndPath(AincradMod.MOD_ID, "textures/entity/frenzy_boar.png")));
+        event.registerEntityRenderer(ModEntities.KOBOLD_SENTINEL.get(),
+                ctx -> new SaoEntityRenderer(ctx, Identifier.fromNamespaceAndPath(AincradMod.MOD_ID, "textures/entity/kobold_sentinel.png")));
+        event.registerEntityRenderer(ModEntities.ILLFANG_KOBOLD_LORD.get(),
+                ctx -> new SaoEntityRenderer(ctx, Identifier.fromNamespaceAndPath(AincradMod.MOD_ID, "textures/entity/illfang_kobold_lord.png")));
+        event.registerEntityRenderer(ModEntities.MERCHANT_NPC.get(),
+                ctx -> new SaoEntityRenderer(ctx, Identifier.fromNamespaceAndPath(AincradMod.MOD_ID, "textures/entity/merchant_npc.png")));
+        event.registerEntityRenderer(ModEntities.BLACKSMITH_NPC.get(),
+                ctx -> new SaoEntityRenderer(ctx, Identifier.fromNamespaceAndPath(AincradMod.MOD_ID, "textures/entity/blacksmith_npc.png")));
     }
 
     private static void onClientTick(ClientTickEvent.Post event) {
